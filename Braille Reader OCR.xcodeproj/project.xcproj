@@ -11,6 +11,7 @@
     ],
   },
   "files": [
+    { "path": "Braille-Reader-OCR-Info.plist" },
     { "kind": "folder", "path": "Braille Reader OCR", "target-membership": [ "Braille Reader OCR" ] },
     {
       "kind": "group",
@@ -39,7 +40,10 @@
         "DEVELOPMENT_TEAM": "LZAHN59GDN",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Braille-Reader-OCR-Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "",
         "INFOPLIST_KEY_LSApplicationCategoryType": "",
+        "INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription": "Connects to the braille reader.",
         "INFOPLIST_KEY_NSCameraUsageDescription": "The Braille Reader requires camera access to scan text",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",

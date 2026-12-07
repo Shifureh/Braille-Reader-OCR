@@ -24,13 +24,7 @@ final class AppViewModel: ObservableObject {
     @Published var dataScannerAccesStatus: DataScannerAccessStatusType = .notDetermined
     @Published var recognizedItems: [RecognizedItem] = []
     @Published var recognizesMultipleItems = false
-    
-    @Published var readyText = ""
 
-    func handleTappedText(_ raw: String) {
-        readyText = raw
-    }
-    
     var headerText: String {
         if recognizedItems.isEmpty {
             return "Scanning text"

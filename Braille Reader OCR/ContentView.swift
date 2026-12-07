@@ -3,13 +3,16 @@
 //  Braille Reader OCR
 //
 //  Created by Shifat Gani on 11/23/26.
-//
+//  Based on the Youtube Tutorial for OCR logic
+//  https://youtu.be/QQjLOlkxpvc?is=oM34NDFEqAX2mlaN
+
 
 import SwiftUI
 import VisionKit
 
 struct ContentView: View {
     @EnvironmentObject var vm: AppViewModel
+    @EnvironmentObject var ble: BluetoothManager
     
     var body: some View {
         switch vm.dataScannerAccesStatus {
@@ -50,20 +53,19 @@ struct ContentView: View {
                 .frame(height: geo.size.height * 0.3)
             }
             .background(Color(red: 114/255, green: 91/255, blue: 162/255))
-
         }
     }
     
     private var headerView: some View {
         VStack {
             Text(vm.headerText).padding(.top)
-            if !vm.readyText.isEmpty {
-                Text("Selected: \(vm.readyText)").font(.headline)
-            }
+            Text(ble.status).font(.footnote)
 
             Button("Capture") {
                 if case .text(let text)? = vm.recognizedItems.first {
-                    vm.handleTappedText(text.transcript)
+                    ble.send(text.transcript)
+                } else {
+                    ble.status = "No text found"
                 }
             }
             .tint(Color(red: 245/255, green: 196/255, blue: 71/255))
@@ -76,4 +78,5 @@ struct ContentView: View {
 #Preview {
     ContentView()
         .environmentObject(AppViewModel())
+        .environmentObject(BluetoothManager())
 }
